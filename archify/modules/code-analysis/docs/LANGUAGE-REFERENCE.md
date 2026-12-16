@@ -92,6 +92,19 @@ source definitions and bounded direct-call navigation under each recorded
 translation-unit context. See [C/C++ support and limitations](C_CPP.md) for
 configuration, platform status, questions and unknowns.
 
+## C#
+
+```sh
+node archify/bin/archify.mjs code-analysis check /path/to/repo --language csharp --config csharp-analysis.json --out out/csharp --fail-on never
+```
+
+The C# adapter does not parse source: it reads the graphify-csharp compiler
+exports listed in `csharp.exports` and projects them into raw facts, so those
+exports must be generated beforehand (see [C# scope and limits](C_SHARP.md)).
+A missing or unreadable export fails with `extract/csharp-exports-missing`.
+File contents are captured from the working tree; regenerate the exports and
+the tree together so dependencies do not silently lag the analyzed sources.
+
 ## Evidence
 
 For every language, `raw-facts.json` records parsed files, source locations,
